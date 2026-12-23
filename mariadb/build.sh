@@ -7,6 +7,9 @@ set -euo pipefail
 export LC_ALL=C TZ=UTC
 umask 022
 
+# The day of the changes, for the note in the package; set it for each new release.
+CHANGED_ON=2026-12-24
+
 KEEP=(
     bin/mariadbd
     bin/mariadb
@@ -29,15 +32,21 @@ fail() {
     exit 1
 }
 
+# Stops if file $1 does not have the expected checksum.
+verify() {
+    echo "$SHA256  $1" | sha256sum --check --status || fail "the checksum of $1 is wrong"
+}
+
 # Puts the official archive at $1, unless it is there already, and checks it.
 fetch() {
     local archive=$1
     if [ ! -f "$archive" ]; then
         curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
             --output "$archive.part" "$URL"
+        verify "$archive.part"
         mv "$archive.part" "$archive"
     fi
-    echo "$SHA256  $archive" | sha256sum --check --status || fail "the checksum of $archive is wrong"
+    verify "$archive"
 }
 
 # Writes the note about our changes, which the GPL asks for, to $1.
@@ -48,7 +57,7 @@ This is a smaller copy of MariaDB Server $VERSION. It is not made or supported b
 Made from:  $URL
 SHA-256:    $SHA256
 
-Changes, made on the date of the release that has this package:
+Changes, made on $CHANGED_ON:
 - Only the files in this package were kept.
 - Debug data was removed from the programs in bin/ with "strip --strip-debug".
 Nothing was compiled again.
@@ -90,7 +99,7 @@ tar --extract --gzip --file "$downloads/$OFFICIAL.tar.gz" --directory "$work/$NA
 time=$(stat --format=%Y "$work/$NAME/bin/mariadbd")
 strip --strip-debug "$work/$NAME"/bin/*
 write_notice "$work/$NAME/NOTICE"
-chmod -R u=rwX,go=rX "$work/$NAME"
+chmod -R u=rwX,go=rX,ug-s "$work/$NAME"
 
 pack "$work" "$work/$NAME.tar.gz" "$time"
 (cd "$work" && sha256sum "$NAME.tar.gz" >"$NAME.tar.gz.sha256")

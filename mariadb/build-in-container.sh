@@ -7,6 +7,6 @@ IMAGE=buildpack-deps:bookworm@sha256:7b33840603e93b1a5ce7bcca1ea536e8bfcc2c2916f
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$3" "$DOWNLOADS"
 
-docker run --rm --user "$(id -u):$(id -g)" --env DOWNLOADS=/downloads \
+docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" --env DOWNLOADS=/downloads \
     --volume "$here:/scripts:ro" --volume "$(realpath "$DOWNLOADS"):/downloads" --volume "$(realpath "$3"):/out" \
     "$IMAGE" /scripts/build.sh "$1" "$2" /out

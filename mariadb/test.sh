@@ -67,6 +67,17 @@ $PACKAGE/share/two.sql
 LIST
 }
 
+# Succeeds if a build in a folder with the setgid bit gives the same bytes.
+same_in_a_shared_folder() {
+    mkdir "$WORK/shared" && chmod g+s "$WORK/shared"
+    build "$VERSION" "$SHA256" shared && cmp "$WORK/first/$PACKAGE.tar.gz" "$WORK/shared/$PACKAGE.tar.gz"
+}
+
+# Succeeds if the note names the day of the changes, which the GPL asks for.
+notice_has_a_date() {
+    tar -xOzf "$WORK/first/$PACKAGE.tar.gz" "$PACKAGE/NOTICE" | grep -qE '^Changes, made on [0-9]{4}-[0-9]{2}-[0-9]{2}:$'
+}
+
 # Succeeds if the checksum file fits the package.
 checksum_fits() {
     (cd "$WORK/first" && sha256sum --quiet -c "$PACKAGE.tar.gz.sha256")
@@ -79,6 +90,8 @@ check "its checksum file fits" checksum_fits
 sleep 1
 check "a second build works" build "$VERSION" "$SHA256" second
 check "both builds are the same" cmp "$WORK/first/$PACKAGE.tar.gz" "$WORK/second/$PACKAGE.tar.gz"
+check "a shared folder changes nothing" same_in_a_shared_folder
+check "the note has a date" notice_has_a_date
 check "a wrong checksum is refused" refused "checksum" "$VERSION" "${SHA256//[0-9]/a}" wrong
 check "a bad version is refused" refused "version" "../1.2.3" "$SHA256" bad-version
 check "a bad checksum text is refused" refused "SHA-256" "$VERSION" "abc" bad-sum

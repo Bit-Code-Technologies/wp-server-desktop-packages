@@ -16,7 +16,7 @@ if tar -tvzf "$package" | grep -v '^[-d]'; then
 fi
 
 # The text is checked, not the exit code: mariadb-upgrade ends with 1 after it prints its version.
-docker run --rm --network none --volume "$package:/package.tar.gz:ro" "$IMAGE" sh -euc '
+docker run --rm --platform linux/amd64 --network none --volume "$package:/package.tar.gz:ro" "$IMAGE" sh -euc '
     mkdir /package
     tar -xzf /package.tar.gz -C /package --strip-components=1
     for program in /package/bin/*; do
