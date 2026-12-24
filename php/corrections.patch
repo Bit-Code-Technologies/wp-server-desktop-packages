@@ -1,0 +1,53 @@
+--- a/config/pkg/ext/ext-event.yml
++++ b/config/pkg/ext/ext-event.yml
+@@ -2,8 +2,8 @@
+   type: php-extension
+   artifact:
+     source:
+-      type: url
+-      url: 'https://bitbucket.org/osmanov/pecl-event/get/3.1.4.tar.gz'
++      type: pecl
++      name: event
+     metadata:
+       license-files: [LICENSE]
+       license: PHP-3.01
+--- a/config/pkg/ext/ext-igbinary.yml
++++ b/config/pkg/ext/ext-igbinary.yml
+@@ -2,9 +2,8 @@
+   type: php-extension
+   artifact:
+     source:
+-      type: pie
+-      repo: igbinary/igbinary
+-      prefer-stable: false
++      type: url
++      url: 'https://github.com/igbinary/igbinary/archive/37e35736ac9deb303142b8eda957911a9336769a.tar.gz'
+     metadata:
+       license-files: [COPYING]
+       license: BSD-3-Clause
+--- a/config/pkg/ext/ext-imagick.yml
++++ b/config/pkg/ext/ext-imagick.yml
+@@ -2,8 +2,8 @@
+   type: php-extension
+   artifact:
+     source:
+-      type: pie
+-      repo: imagick/imagick
++      type: pecl
++      name: imagick
+     metadata:
+       license-files: [LICENSE]
+       license: PHP-3.01
+--- a/config/pkg/ext/ext-memcached.yml
++++ b/config/pkg/ext/ext-memcached.yml
+@@ -2,8 +2,8 @@
+   type: php-extension
+   artifact:
+     source:
+-      type: pie
+-      repo: php-memcached/php-memcached
++      type: url
++      url: 'https://github.com/php-memcached-dev/php-memcached/archive/f9c47538335df2040a0c2fc2a838ca65e59084fa.tar.gz'
+     metadata:
+       license-files: [LICENSE]
+       license: PHP-3.01
