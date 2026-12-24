@@ -1,0 +1,273 @@
+IGxRn8Uyl9T7WroPx/7vsao75rZ8esw7gPoZopbwU5W1OaVQb5xBbBSKSn3Sk7HGIwVcCUmWgNXdvwm4mZgDDw==
+{
+ "schema": 1,
+ "number": 1,
+ "default": "8.4",
+ "lines": [
+  {
+   "line": "8.6",
+   "version": "8.6.1",
+   "revision": 1,
+   "systems": {
+    "linux-x86_64": {
+     "php": {
+      "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-linux-x86_64.tar.gz",
+      "bytes": 73392823,
+      "sha256": "d67f2cc4c602aa71a4c3c6d2526f8bfd474835525437702e4382127fd37581f9"
+     },
+     "extensions": {
+      "ldap": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-ldap-linux-x86_64.tar.gz",
+       "bytes": 2642983,
+       "sha256": "0189377681774cb514473a2335113b05602a1e0b1460b5d3e0b9d8828de44ace"
+      },
+      "mailparse": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-mailparse-linux-x86_64.tar.gz",
+       "bytes": 29852,
+       "sha256": "36cbc09573ea3ef945c83ee962e2f38894e0d6ce1a434a7c87a72a4e0778479b"
+      },
+      "pcov": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-pcov-linux-x86_64.tar.gz",
+       "bytes": 8572,
+       "sha256": "91cad3186921c8994b42f7100b417b30df6b7c0dc9957c0b8cce58c3751a32c4"
+      },
+      "pdo_pgsql": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-pdo_pgsql-linux-x86_64.tar.gz",
+       "bytes": 2780921,
+       "sha256": "774005baa4582ce285eb9796c3873b908596acdaa42414a1deefbe81a5df02e4"
+      },
+      "pdo_sqlite": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-pdo_sqlite-linux-x86_64.tar.gz",
+       "bytes": 671472,
+       "sha256": "115343322371deec53df52f67aaaeb2acda85055177ccde86bf0d005a141cbb8"
+      },
+      "tidy": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-tidy-linux-x86_64.tar.gz",
+       "bytes": 201903,
+       "sha256": "c113655a0c8b8d4ec9754e4581513a72f6623c10830fee25e1e2d4e6c1ab7267"
+      },
+      "xdebug": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.6.1-1/php-8.6.1-1-xdebug-linux-x86_64.tar.gz",
+       "bytes": 174834,
+       "sha256": "f74f55f523a20f053f16931dd4abb151ccbc54c7af7db84716ecd1dd40243951"
+      }
+     }
+    }
+   },
+   "active_until": "2028-12-31",
+   "security_until": "2030-12-31"
+  },
+  {
+   "line": "8.5",
+   "version": "8.5.14",
+   "revision": 1,
+   "systems": {
+    "linux-x86_64": {
+     "php": {
+      "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-linux-x86_64.tar.gz",
+      "bytes": 72753680,
+      "sha256": "6d043dda693f306e04c57e4f0637b1018fe0cde36b6ae6ba215473babf7ba972"
+     },
+     "extensions": {
+      "ldap": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-ldap-linux-x86_64.tar.gz",
+       "bytes": 162601,
+       "sha256": "9f2ca11b684756fe944645b8ace1aa29a0d1e17aca71b9c9fe48e9ee9ecb96c2"
+      },
+      "mailparse": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-mailparse-linux-x86_64.tar.gz",
+       "bytes": 29902,
+       "sha256": "a7dacb60b3a6cf4af3fd8545a6024dbcee91c7683e6b5f9a7fb524edf52da7e5"
+      },
+      "pcov": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-pcov-linux-x86_64.tar.gz",
+       "bytes": 8562,
+       "sha256": "2c7b4ec12b118b9ce0470b6c0dcc22d9e49464a45e0096a31426323d7b7bcf26"
+      },
+      "pdo_pgsql": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-pdo_pgsql-linux-x86_64.tar.gz",
+       "bytes": 2809818,
+       "sha256": "171f8d4ed29b7a420c8647cdcbb42986ad0d9456c723debad19d2c773d7f756c"
+      },
+      "pdo_sqlite": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-pdo_sqlite-linux-x86_64.tar.gz",
+       "bytes": 672778,
+       "sha256": "52d1e6b4d0de53639a6468de6cf56ee0f76f8ca8455cbcaa3ece0afeee4bd7d4"
+      },
+      "tidy": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-tidy-linux-x86_64.tar.gz",
+       "bytes": 208522,
+       "sha256": "2f1f16236d0c060339188ee81e5c1d7e9492a81d8e74b20445e51d4713e58922"
+      },
+      "xdebug": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.5.14-1/php-8.5.14-1-xdebug-linux-x86_64.tar.gz",
+       "bytes": 174530,
+       "sha256": "a780b2509501d890aec747ea18f2074ccaf19529d402c644768dc8bf4c6fac81"
+      }
+     }
+    }
+   },
+   "active_until": "2027-12-31",
+   "security_until": "2029-12-31"
+  },
+  {
+   "line": "8.4",
+   "version": "8.4.29",
+   "revision": 1,
+   "systems": {
+    "linux-x86_64": {
+     "php": {
+      "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-linux-x86_64.tar.gz",
+      "bytes": 71511233,
+      "sha256": "326d57a5983a66c13132da997915e07f03495494598072f00d6915bbcd706ede"
+     },
+     "extensions": {
+      "ldap": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-ldap-linux-x86_64.tar.gz",
+       "bytes": 162667,
+       "sha256": "510d2795e65eba959717af62e0f8ed417f71671f594104b5007476c6ba6d12de"
+      },
+      "mailparse": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-mailparse-linux-x86_64.tar.gz",
+       "bytes": 29910,
+       "sha256": "c88856fefa85f2da65846e14e2fe647247666403de0c48efd00b4d5c4fe0a0c0"
+      },
+      "pcov": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-pcov-linux-x86_64.tar.gz",
+       "bytes": 8564,
+       "sha256": "d5ada911b2ab0502cfa2181a135b4ab7f7173f84a82a9be0492bad8af42912e1"
+      },
+      "pdo_pgsql": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-pdo_pgsql-linux-x86_64.tar.gz",
+       "bytes": 2809117,
+       "sha256": "7a31a37affafa2aa698466e04a0f1631d96ffcf69f10057a498c00e2b326808a"
+      },
+      "pdo_sqlite": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-pdo_sqlite-linux-x86_64.tar.gz",
+       "bytes": 670745,
+       "sha256": "866e11a65a59e8fb79cb581a0a6eb1b592c0e277c52c544edfb3192c423a11f1"
+      },
+      "tidy": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-tidy-linux-x86_64.tar.gz",
+       "bytes": 207988,
+       "sha256": "656a1ea6e631a5f9d8b6542c3b3db797f7d00148f159a03e5c4a2226309388a3"
+      },
+      "xdebug": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.4.29-1/php-8.4.29-1-xdebug-linux-x86_64.tar.gz",
+       "bytes": 174523,
+       "sha256": "a1b7911eb6b438811e7624de3e61389fcc3379df219866f807347dbd73d39a7e"
+      }
+     }
+    }
+   },
+   "active_until": "2026-12-31",
+   "security_until": "2028-12-31"
+  },
+  {
+   "line": "8.3",
+   "version": "8.3.38",
+   "revision": 1,
+   "systems": {
+    "linux-x86_64": {
+     "php": {
+      "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-linux-x86_64.tar.gz",
+      "bytes": 69728878,
+      "sha256": "b282cb19d662328ce8ab955a39592c0bc5c452aaf68acbb4a8248a51c0321be2"
+     },
+     "extensions": {
+      "ldap": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-ldap-linux-x86_64.tar.gz",
+       "bytes": 162426,
+       "sha256": "5538a4ebe331dabd40d5499fc9abb2b8775ac5f497bf706c75c6eb8a597b0b7a"
+      },
+      "mailparse": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-mailparse-linux-x86_64.tar.gz",
+       "bytes": 29948,
+       "sha256": "098db9e0a8254ba52b8572f71bd5df157086a91a4548225e73f43b659f35d374"
+      },
+      "pcov": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-pcov-linux-x86_64.tar.gz",
+       "bytes": 8574,
+       "sha256": "5148c3dd758a3ff4e0ab9674149f7bc1c43d632fc8fe3d92e04582d856f28392"
+      },
+      "pdo_pgsql": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-pdo_pgsql-linux-x86_64.tar.gz",
+       "bytes": 101155,
+       "sha256": "b7188ad351af9fdda5047faec30310786995138069252c5489c351b13462fcb5"
+      },
+      "pdo_sqlite": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-pdo_sqlite-linux-x86_64.tar.gz",
+       "bytes": 665657,
+       "sha256": "cdfd1615f6324242107ef76ef2953253f8ae4ab592af240805959844709c96ee"
+      },
+      "tidy": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-tidy-linux-x86_64.tar.gz",
+       "bytes": 207947,
+       "sha256": "1fafda9bbda5fbe5d603a67a0bcfc9f7b5f73aecbd790268fed66d952573fcf9"
+      },
+      "xdebug": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.3.38-1/php-8.3.38-1-xdebug-linux-x86_64.tar.gz",
+       "bytes": 173460,
+       "sha256": "2acf14032689e0d8cc19eae547028563c6ed472a4e2bf8efa2d1be88693881cf"
+      }
+     }
+    }
+   },
+   "active_until": "2025-12-31",
+   "security_until": "2027-12-31"
+  },
+  {
+   "line": "8.2",
+   "version": "8.2.37",
+   "revision": 1,
+   "systems": {
+    "linux-x86_64": {
+     "php": {
+      "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-linux-x86_64.tar.gz",
+      "bytes": 69503253,
+      "sha256": "aa40e6de5913b9236f7d8d9e1554d523eac09b003cd74dca4cfb874a7a12888b"
+     },
+     "extensions": {
+      "ldap": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-ldap-linux-x86_64.tar.gz",
+       "bytes": 161422,
+       "sha256": "811ce5f43decc4314219d0da8c6b836d52f27b447bab3808e4484d400a3889cf"
+      },
+      "mailparse": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-mailparse-linux-x86_64.tar.gz",
+       "bytes": 29901,
+       "sha256": "fd993ed0553964d3e2030a3d3ff06a57f50e8fcd58f822c1f1c0a3bd9cb1a73f"
+      },
+      "pcov": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-pcov-linux-x86_64.tar.gz",
+       "bytes": 8571,
+       "sha256": "eb9445ae09925855d0b4b87ae33a2d6b527c92ff20843084e0cd822957573d25"
+      },
+      "pdo_pgsql": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-pdo_pgsql-linux-x86_64.tar.gz",
+       "bytes": 101089,
+       "sha256": "d1ee6a5efe6d331d5fd444a4f09f237b27b49340aeb3448db8d66f4afc5a2329"
+      },
+      "pdo_sqlite": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-pdo_sqlite-linux-x86_64.tar.gz",
+       "bytes": 665628,
+       "sha256": "562404bb1891d4a3a37c78ff877544cf2a0f36bcdbbe0c6aaded65270ceecb07"
+      },
+      "tidy": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-tidy-linux-x86_64.tar.gz",
+       "bytes": 207642,
+       "sha256": "4011dfc03b480142898ea3389baeff2938cfa04209c40417f5182a28c57b8578"
+      },
+      "xdebug": {
+       "url": "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download/php-8.2.37-1/php-8.2.37-1-xdebug-linux-x86_64.tar.gz",
+       "bytes": 173457,
+       "sha256": "0f4a0584d6018e9781b0eb7282d869dd3e3efd3f9d2b82dbf27939084f819643"
+      }
+     }
+    }
+   },
+   "active_until": "2024-12-31",
+   "security_until": "2026-12-31"
+  }
+ ]
+}
