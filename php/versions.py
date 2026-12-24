@@ -3,15 +3,18 @@
 
 Usage:
   versions.py pending BRANCHES LIST REVISION          prints the versions to build as a JSON array
-  versions.py merge BRANCHES LIST PACKAGES KEY OUT    writes the new signed list to OUT, if anything changed
+  versions.py merge BRANCHES LIST PACKAGES REVISION KEY OUT
+                                                      writes the new signed list to OUT, if anything changed
   versions.py verify LIST PUBLIC_KEY                  prints the list if its signature is right
 
 BRANCHES is php.net's releases/branches.php. LIST is the present signed list, or a path that does not exist.
-PACKAGES is a folder with one package.json for each new package.
+PACKAGES has a folder for each new package, named after its version. Only the publish job runs merge, and it takes nothing
+from the build but the files: a bad library in a build must not choose what is signed.
 """
 
 import base64
 import copy
+import hashlib
 import json
 import re
 import subprocess
@@ -23,6 +26,9 @@ SCHEMA = 1
 OLDEST_LINE = (8, 1)
 # The line for new sites; a person changes it.
 DEFAULT_LINE = "8.4"
+SYSTEM = "linux-x86_64"
+EXTENSIONS = ("ldap", "mailparse", "pcov", "pdo_pgsql", "pdo_sqlite", "tidy", "xdebug")
+RELEASES = "https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download"
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 EMPTY = {"schema": SCHEMA, "number": 0, "default": DEFAULT_LINE, "lines": []}
 
@@ -86,6 +92,32 @@ def merge(branches, current, packages):
     return {"schema": SCHEMA, "number": current["number"] + 1, "default": DEFAULT_LINE, "lines": lines}
 
 
+def describe(folder, revision):
+    """The entry of the package in `folder`; refuses a folder with other files than a build makes."""
+    version = folder.name
+    version_key(version)
+    tag = f"php-{version}-{revision}"
+    php = f"{tag}-{SYSTEM}.tar.gz"
+    extensions = {name: f"{tag}-{name}-{SYSTEM}.tar.gz" for name in EXTENSIONS}
+    found = {path.name for path in folder.iterdir() if path.is_file() and not path.is_symlink()}
+    wrong = {path.name for path in folder.iterdir()} ^ {php, *extensions.values(), f"{tag}-sources.tar"}
+    if wrong or found != {path.name for path in folder.iterdir()}:
+        raise ValueError(f"PHP {version} has missing or unexpected files: {sorted(wrong)}")
+    files = {name: describe_file(folder / file, tag) for name, file in extensions.items()}
+    return {
+        "version": version,
+        "revision": revision,
+        "systems": {SYSTEM: {"php": describe_file(folder / php, tag), "extensions": files}},
+    }
+
+
+def describe_file(path, tag):
+    """Address, size and checksum of one file of the release `tag`."""
+    with path.open("rb") as file:
+        sha256 = hashlib.file_digest(file, "sha256").hexdigest()
+    return {"url": f"{RELEASES}/{tag}/{path.name}", "bytes": path.stat().st_size, "sha256": sha256}
+
+
 def rank(package):
     """Orders the packages of one line."""
     return (version_key(package["version"]), package["revision"])
@@ -133,9 +165,10 @@ def main(arguments):
     match arguments:
         case ["pending", branches, present, revision]:
             print(json.dumps(pending(read_json(branches), read_list(present), int(revision))))
-        case ["merge", branches, present, packages, key, out]:
+        case ["merge", branches, present, packages, revision, key, out]:
             current = read_list(present)
-            new = merge(read_json(branches), current, [read_json(p) for p in sorted(Path(packages).rglob("package.json"))])
+            new_packages = [describe(folder, int(revision)) for folder in sorted(Path(packages).iterdir())]
+            new = merge(read_json(branches), current, new_packages)
             if new is current:
                 print("nothing changed")
             else:

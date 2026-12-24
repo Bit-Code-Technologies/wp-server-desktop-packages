@@ -27,13 +27,6 @@ pack() {
         gzip --no-name --best >"/out/$2-$SYSTEM.tar.gz"
 }
 
-# Prints the address, size and checksum of file $1 of the release as JSON.
-describe() {
-    local base=https://github.com/Bit-Code-Technologies/wp-server-desktop-packages/releases/download
-    jq --null-input --arg url "$base/$NAME/$(basename "$1")" --argjson bytes "$(stat --format=%s "$1")" \
-        --arg sha256 "$(sha256sum "$1" | cut -d' ' -f1)" '{url: $url, bytes: $bytes, sha256: $sha256}'
-}
-
 mkdir -p "$HOME"
 [ -d "$SPC" ] || cp -R /spc "$SPC"
 cd "$SPC"
@@ -52,7 +45,6 @@ cp -R /work/licenses "/work/packages/$NAME/licenses"
 cp /work/extensions/licenses/* "/work/packages/$NAME/licenses/"
 pack /work/packages "$NAME"
 
-extensions='{}'
 for file in buildroot/modules/*.so /work/extensions/*.so; do
     extension=$(basename "$file" .so)
     [ "$extension" != timezonedb ] || continue
@@ -61,12 +53,7 @@ for file in buildroot/modules/*.so /work/extensions/*.so; do
     cp "$file" "/work/packages/$folder/"
     strip --strip-debug "/work/packages/$folder/$extension.so"
     pack /work/packages "$folder"
-    extensions=$(jq --arg name "$extension" --argjson file "$(describe "/out/$folder-$SYSTEM.tar.gz")" \
-        '.[$name] = $file' <<<"$extensions")
 done
 
 # Some licenses ask for the sources; the compiler itself is not part of PHP.
 tar --create --file "/out/$NAME-sources.tar" --exclude='*zig-*' --directory "$SPC" downloads --directory /work/extensions sources
-jq --null-input --arg version "$VERSION" --argjson revision "$REVISION" --arg system "$SYSTEM" \
-    --argjson php "$(describe "/out/$NAME-$SYSTEM.tar.gz")" --argjson extensions "$extensions" \
-    '{version: $version, revision: $revision, systems: {($system): {php: $php, extensions: $extensions}}}' >/out/package.json

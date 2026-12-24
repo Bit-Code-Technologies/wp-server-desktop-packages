@@ -12,8 +12,8 @@ found=0
 git ls-remote --exit-code origin refs/heads/php-list >/dev/null || found=$?
 case $found in
     0)
-        git fetch --quiet --depth 1 origin php-list
-        git show FETCH_HEAD:php-list.txt >"$1/php-list.txt"
+        git fetch --quiet --depth 1 origin +php-list:refs/remotes/origin/php-list
+        git show origin/php-list:php-list.txt >"$1/php-list.txt"
         ;;
     2) echo "There is no list yet." ;;
     *) exit "$found" ;;

@@ -1,7 +1,7 @@
 <?php
 /** Logs in to WordPress and opens admin pages. */
 
-const SITE = 'http://127.0.0.1:8080';
+const SITE = 'http://web:8080';
 
 $browser = curl_init();
 curl_setopt_array($browser, [CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => '', CURLOPT_FOLLOWLOCATION => true]);
@@ -19,7 +19,7 @@ $open = function (string $path, string $text, ?array $form = null) use ($browser
         exit(1);
     }
 };
-for ($try = 0; $try < 50 && !@fsockopen('127.0.0.1', 8080); $try++) {
+for ($try = 0; $try < 100 && !(@fsockopen('web', 8080) && @fsockopen('127.0.0.1', 9000)); $try++) {
     usleep(100_000);
 }
 $open('/', '</html>');

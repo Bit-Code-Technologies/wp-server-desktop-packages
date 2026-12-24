@@ -68,7 +68,7 @@ can use. Never change the list by hand.
 - **Try it here** (Docker, about 10 GB of disk):
 
 ```sh
-WORK=work php/build.sh 8.6.1 out && php/check.sh out
+WORK=work php/build.sh 8.6.1 out && php/check.sh 8.6.1 out
 ```
 
 ### Licenses

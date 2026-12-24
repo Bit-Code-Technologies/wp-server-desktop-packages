@@ -76,6 +76,25 @@ class Merge(unittest.TestCase):
             versions.merge(BRANCHES, versions.EMPTY, [package("8.6.1")])
 
 
+class Describe(unittest.TestCase):
+    def test_only_the_files_of_a_build_are_described(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package_folder = Path(folder, "8.6.1")
+            package_folder.mkdir()
+            names = ["", *(f"-{name}" for name in versions.EXTENSIONS)]
+            for name in names:
+                Path(package_folder, f"php-8.6.1-2{name}-linux-x86_64.tar.gz").write_text("abc")
+            with self.assertRaises(ValueError):
+                versions.describe(package_folder, 2)
+            Path(package_folder, "php-8.6.1-2-sources.tar").touch()
+            php = versions.describe(package_folder, 2)["systems"]["linux-x86_64"]["php"]
+            self.assertTrue(php["url"].endswith("/download/php-8.6.1-2/php-8.6.1-2-linux-x86_64.tar.gz"))
+            self.assertEqual((php["bytes"], php["sha256"][:8]), (3, "ba7816bf"))
+            Path(package_folder, "more").mkdir()
+            with self.assertRaises(ValueError):
+                versions.describe(package_folder, 2)
+
+
 class Signature(unittest.TestCase):
     def test_only_the_untouched_list_is_accepted(self):
         with tempfile.TemporaryDirectory() as folder:

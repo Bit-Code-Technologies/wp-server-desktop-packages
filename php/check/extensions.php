@@ -1,5 +1,8 @@
 <?php
-/** Checks that every extension reports a real version; WordPress ignores Imagick without one. */
+/**
+ * Checks that this is the PHP version in the first argument, and that every extension reports a real version; WordPress
+ * ignores Imagick without one.
+ */
 
 $expected = [
     'apcu', 'bcmath', 'bz2', 'calendar', 'curl', 'dba', 'dom', 'event', 'exif', 'fileinfo', 'filter', 'ftp', 'gd', 'gettext',
@@ -9,7 +12,7 @@ $expected = [
     'xmlreader', 'xmlwriter', 'xsl', 'zip', 'zlib',
     'ldap', 'mailparse', 'pcov', 'pdo_pgsql', 'pdo_sqlite', 'tidy', 'timezonedb', 'xdebug',
 ];
-$problems = [];
+$problems = PHP_VERSION === $argv[1] ? [] : ["this is PHP " . PHP_VERSION . ", not $argv[1]"];
 foreach ($expected as $name) {
     if (!extension_loaded($name)) {
         $problems[] = "$name is missing";

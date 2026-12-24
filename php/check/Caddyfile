@@ -1,0 +1,9 @@
+{
+	admin off
+	auto_https off
+}
+:8080 {
+	root * /site/www
+	php_fastcgi php:9000
+	file_server
+}

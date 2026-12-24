@@ -29,11 +29,6 @@ jobs:
         run: |
           versions=$(php/versions.py pending lists/branches.json lists/php-list.txt "$(cat php/revision)")
           echo "versions=$versions" | tee --append "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: lists
-          path: lists
-          retention-days: 1
 
   build:
     needs: plan
@@ -56,7 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: php/build.sh "$VERSION" out
       - name: Check with WordPress
-        run: php/check.sh out
+        run: php/check.sh "$VERSION" out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ matrix.version }}
@@ -68,25 +63,20 @@ jobs:
   publish:
     needs: [plan, build]
     # Also without a build, because end dates can change; and also when one of the builds failed.
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-24.04
     environment: php-list
     permissions:
+      actions: read
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: lists
-          path: lists
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: package-*
-          path: packages
       - name: Publish the packages and the list
         env:
           PHP_LIST_KEY: ${{ secrets.PHP_LIST_KEY }}
-        run: php/publish.sh lists packages
+          VERSIONS: ${{ needs.plan.outputs.versions }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: php/publish.sh

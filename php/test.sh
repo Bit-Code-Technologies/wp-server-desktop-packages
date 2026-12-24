@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the version list, and that build.sh refuses a bad version; needs no network.
+# Tests the version list, publishing, and that build.sh refuses a bad version; needs no network.
 # Usage: php/test.sh
 set -euo pipefail
 
@@ -12,3 +12,4 @@ for version in '' 8.6 '8.6.1;id' ../8.6.1 8.6.0RC1; do
     fi
 done
 echo "ok    a bad version is refused"
+./test-publish.sh

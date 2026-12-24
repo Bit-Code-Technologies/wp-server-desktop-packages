@@ -10,7 +10,7 @@ if (!$editor instanceof WP_Image_Editor_Imagick) {
 $editor->resize(300, 200);
 foreach (['image/webp', 'image/avif'] as $type) {
     $saved = $editor->save(null, $type);
-    if (is_wp_error($saved) || getimagesize($saved['path'])[0] !== 300) {
+    if (is_wp_error($saved) || (new Imagick($saved['path']))->getImageWidth() !== 300) {
         WP_CLI::error("Imagick does not write $type");
     }
 }
