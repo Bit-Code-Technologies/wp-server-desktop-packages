@@ -27,13 +27,22 @@ pack() {
         gzip --no-name --best >"/out/$2-$SYSTEM.tar.gz"
 }
 
+# Prints the compiler errors, which StaticPHP writes only to its own log, and stops.
+fail_with_log() {
+    grep --extended-regexp --after-context=6 '(error|undefined symbol|multiple definition):' log/spc.shell.log | head -n 80 >&2 || true
+    tail -n 20 log/spc.shell.log >&2
+    exit 1
+}
+
 mkdir -p "$HOME"
 [ -d "$SPC" ] || cp -R /spc "$SPC"
 cd "$SPC"
 export PATH="$SPC/bin:$PATH"
+# PHP 8.1 does not compile with OpenSSL 4. The 3.5 line gets security fixes until April 2030.
+[[ $VERSION != 8.1.* ]] || sed --in-place 's/4\\\.\\d+/3\\.5/' config/pkg/lib/openssl.yml
 bin/spc doctor --auto-fix --no-interaction
 bin/spc build:php "$INSIDE" --build-shared="$SEPARATE" --build-cli --build-fpm \
-    --dl-with-php="$VERSION" --dl-parallel=8 --dl-retry=3 --no-interaction
+    --dl-with-php="$VERSION" --dl-parallel=8 --dl-retry=3 --no-interaction || fail_with_log
 bin/spc dump-license --for-extensions="$INSIDE,$SEPARATE" --dump-dir=/work/licenses --no-interaction
 /scripts/extensions.sh "$VERSION" "$SPC" /work/extensions
 

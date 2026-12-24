@@ -74,4 +74,5 @@ WORK=work php/build.sh 8.6.1 out && php/check.sh 8.6.1 out
 ### Licenses
 
 The license texts of PHP and of all libraries are in the package. The sources are in the same release. A build takes the
-newest release of each library, and `downloads/.cache.json` in the sources says which one.
+newest release of each library, and `downloads/.cache.json` in the sources says which one. PHP 8.1 is
+different: it does not compile with OpenSSL 4, so it gets the newest OpenSSL 3.5.
